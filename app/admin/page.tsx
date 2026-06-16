@@ -13,6 +13,8 @@ const YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year']
 const SEMS = ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6', 'Sem 7', 'Sem 8']
 const UNITS = ['Unit 1', 'Unit 2', 'Unit 3', 'Unit 4', 'Unit 5']
 
+export const dynamic = 'force-dynamic'
+
 export default function AdminPage() {
   const supabase = createClient()
   const router = useRouter()

@@ -13,6 +13,8 @@ type Note = {
   subjects: { name: string; year: string; semester: string }
 }
 
+export const dynamic = 'force-dynamic'
+
 export default function HomePage() {
   const supabase = createClient()
   const router = useRouter()
