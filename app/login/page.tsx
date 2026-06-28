@@ -25,7 +25,7 @@ export default function LoginPage() {
     setLoading(true); setError('')
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: `${window.location.origin}/` }
+      options: { redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/` }
     })
     if (error) { setError(error.message); setLoading(false) }
   }
