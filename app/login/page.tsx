@@ -5,8 +5,6 @@ import { createClient } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
-export const dynamic = 'force-dynamic'
-
 export default function LoginPage() {
   const supabase = createClient()
   const router = useRouter()
@@ -33,33 +31,35 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg2)' }}>
-      <div style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '28px 32px', width: 320 }}>
-        <div style={{ marginBottom: 20, borderBottom: '1px solid var(--border-light)', paddingBottom: 12 }}>
-          <div className="site-title" style={{ fontSize: 20 }}>NotesPro</div>
-          <div style={{ fontSize: 12, color: 'var(--text3)', marginTop: 2 }}>Sign in to access notes</div>
-        </div>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--bg2)', padding: '16px' }}>
+      <div className="auth-card">
+        <div className="site-title">NotesPro</div>
+        <div className="auth-tagline">Sign in to access notes</div>
 
         {error && <div className="error-box">{error}</div>}
 
         <form onSubmit={handleLogin}>
           <label className="label">Email</label>
           <input type="email" value={email} onChange={e => setEmail(e.target.value)}
-            style={{ width: '100%' }} required autoFocus />
+            style={{ width: '100%' }} placeholder="you@college.edu" required autoFocus />
 
           <label className="label">Password</label>
           <input type="password" value={password} onChange={e => setPassword(e.target.value)}
-            style={{ width: '100%' }} required />
+            style={{ width: '100%' }} placeholder="••••••••" required />
 
           <button type="submit" className="btn-primary btn"
-            style={{ width: '100%', marginTop: 14, height: 34 }} disabled={loading}>
+            style={{ width: '100%', marginTop: 14, height: 36 }} disabled={loading}>
             {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
 
-        <div style={{ textAlign: 'center', margin: '10px 0', fontSize: 12, color: 'var(--text3)' }}>or</div>
+        <div className="auth-divider">
+          <div className="auth-divider-line" />
+          <span className="auth-divider-text">or</span>
+          <div className="auth-divider-line" />
+        </div>
 
-        <button onClick={handleGoogle} style={{ width: '100%', height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+        <button className="btn-google" onClick={handleGoogle} disabled={loading}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
             <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -69,7 +69,7 @@ export default function LoginPage() {
           Continue with Google
         </button>
 
-        <div style={{ marginTop: 14, fontSize: 12, color: 'var(--text3)', borderTop: '1px solid var(--border-light)', paddingTop: 12 }}>
+        <div style={{ marginTop: 16, fontSize: 12, color: 'var(--text3)', borderTop: '1px solid var(--border-light)', paddingTop: 12 }}>
           No account? <Link href="/signup">Create one</Link>
         </div>
       </div>
